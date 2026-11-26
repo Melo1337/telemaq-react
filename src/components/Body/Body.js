@@ -5,7 +5,7 @@ import ButtomWhatsapp from '../ButtomWhatsapp/ButtomWhatsapp.js'
 function Body() {
 
     const sectionTitle = 'text-xl font-bold'
-
+    
     return (
         <div className="Body">
             <section id="home" className="hero">
@@ -15,6 +15,7 @@ function Body() {
                     <ButtomWhatsapp texto="Solicitar Orçamento" link="Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20de%20loca%C3%A7%C3%A3o!" />
                 </div>
             </section>
+            <Market />
 
             <section id="servicos" className="services">
                 <div className="container">
@@ -86,7 +87,6 @@ function Body() {
                 </div>
             </section>
 
-            <Market />
         </div>
 
     );
