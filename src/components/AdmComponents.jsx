@@ -224,7 +224,7 @@ const Chamado = ({ chamado, repositoryCliente, setRepositoryChamados }) => {
 const RenderizarChamados = () => {
 
     const [repositoryChamados, setRepositoryChamados] = useState([]);
-    const [repositoryCliente, setRepositoryClientes] = useState([]);
+    const [repositoryCliente] = useState([]);
     const [statusAtual, setStatusAtual] = useState('ORÇAMENTO');
 
     const chamadosFiltrados = repositoryChamados.filter(chamado => chamado.status === statusAtual)
@@ -420,10 +420,6 @@ const GerarRecibos = () => {
         e.preventDefault();
         setCodigoCliente(inputCodigo);
     };
-
-    const updateMouth = () => {
-        return mes + 1
-    }
 
     const renderSelecterClient = () => {
         const listaClientes = repositoryClientes.SEM_GRUPO || repositoryClientes;
