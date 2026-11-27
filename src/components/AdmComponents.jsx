@@ -217,7 +217,7 @@ const Chamado = ({ chamado, repositoryCliente, setRepositoryChamados }) => {
             </div>
         );
     } else {
-        return
+        return <></>
     }
 };
 
@@ -229,6 +229,8 @@ const RenderizarChamados = () => {
 
     const chamadosFiltrados = repositoryChamados.filter(chamado => chamado.status === statusAtual)
 
+    console.log(chamadosFiltrados)
+
     useEffect(() => {
 
         const inicializarComponente = async () => {
@@ -237,7 +239,7 @@ const RenderizarChamados = () => {
                     method: "GET"
                 });
                 const dataChamados = await response.json()
-                setRepositoryChamados(dataChamados);
+                setRepositoryChamados(dataChamados.SEM_GRUPO);
             } catch (error) {
                 alert(error);
             }
@@ -374,19 +376,6 @@ const GerarRecibos = () => {
         }
     }
 
-    function getPrimeiroDiaUtil(ano, mes) {
-        let data = new Date(ano, mes, 1);
-        const diaDaSemana = data.getDay();
-
-        if (diaDaSemana === 6) {
-            data.setDate(data.getDate() + 2);
-        } else if (diaDaSemana === 0) {
-            data.setDate(data.getDate() + 1);
-        }
-
-        return data;
-    }
-
     const updateCounter = async () => {
 
         const aceitou = window.confirm("Você deseja atualizar o numero da nota?");
@@ -414,6 +403,19 @@ const GerarRecibos = () => {
         } else {
             alert('Contador nao atualizado!')
         }
+    }
+
+    function getPrimeiroDiaUtil(ano, mes) {
+        let data = new Date(ano, mes, 1);
+        const diaDaSemana = data.getDay();
+
+        if (diaDaSemana === 6) {
+            data.setDate(data.getDate() + 2);
+        } else if (diaDaSemana === 0) {
+            data.setDate(data.getDate() + 1);
+        }
+
+        return data;
     }
 
     const handleInserirCliente = (e) => {
