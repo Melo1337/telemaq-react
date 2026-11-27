@@ -16,8 +16,6 @@ function Body() {
                 </div>
             </section>
             <Market />
-
-            <Market />
             
             <section id="servicos" className="services">
                 <div className="container">
