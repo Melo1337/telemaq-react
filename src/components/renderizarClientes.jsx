@@ -21,7 +21,8 @@ function RenderizarClientes({ search }) {
         return (
             cliente.nome?.toLowerCase().includes(termo) ||
             cliente.codigo?.toString().includes(termo) ||
-            cliente.cnpj_cpf?.toString().includes(termo)
+            cliente.cnpj_cpf?.toString().includes(termo) ||
+            cliente.nome_fantasia?.toString().includes(termo)
         );
     })
         : repositoryClientes;
