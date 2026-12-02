@@ -375,31 +375,25 @@ const GerarRecibos = () => {
     }
 
     const updateCounter = async () => {
+        let proximoNumero = inputNumeroNota + 1
+        try {
+            const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/counter", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ novoValor: proximoNumero })
+            })
 
-        const aceitou = window.confirm("Você deseja atualizar o numero da nota?");
-
-        if (aceitou) {
-            try {
-                const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/counter", {
-                    method: "PUT",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({})
-                })
-
-                if (!response.ok) {
-                    throw new Error("Erro ao atualizar Numero da nota");
-                }
-
-                const dados = await response.json();
-                getCounter()
-                return dados.counter;
-
-            } catch (error) {
-                console.error("Erro ao atualizar contador:", error);
-                throw error;
+            if (!response.ok) {
+                throw new Error("Erro ao atualizar Numero da nota");
             }
-        } else {
-            alert('Contador nao atualizado!')
+
+            const dados = await response.json();
+            getCounter()
+            return dados.counter;
+
+        } catch (error) {
+            console.error("Erro ao atualizar contador:", error);
+            throw error;
         }
     }
 
@@ -534,7 +528,7 @@ const GerarRecibos = () => {
             <div>
                 <div>
                     <label htmlFor="">N° NOTA:</label>
-                    <input className="p-2 radious- border border-gray-500 mx-2" placeholder="Numero da nota" value={inputNumeroNota} onChange={(e) => setNumeroNota(e.target.value)} />
+                    <input className="p-2 radious- border border-gray-500 mx-2" placeholder="Numero da nota" onChange={(e) => setNumeroNota(Number(e.target.value))} />
                 </div>
                 <button onClick={handlePrint} className="bg-blue-200 p-2 rounded-lg border-2 border-blue-400 bold font-bold text-slate-500 m-8 w-56">imprimir</button>
             </div>
