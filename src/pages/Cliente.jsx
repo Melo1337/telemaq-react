@@ -40,8 +40,6 @@ function Cliente() {
         return acumulador;
     }, []);
 
-    console.log(equipamentosReduce)
-
 
     return (
         <>

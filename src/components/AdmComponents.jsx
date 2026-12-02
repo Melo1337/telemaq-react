@@ -227,9 +227,7 @@ const RenderizarChamados = () => {
     const [repositoryCliente] = useState([]);
     const [statusAtual, setStatusAtual] = useState('ORÇAMENTO');
 
-    const chamadosFiltrados = repositoryChamados.filter(chamado => chamado.status === statusAtual)
-
-    console.log(chamadosFiltrados)
+    const chamadosFiltrados = repositoryChamados.filter(chamado => chamado.status === statusAtual);
 
     useEffect(() => {
 
@@ -238,8 +236,8 @@ const RenderizarChamados = () => {
                 const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/tables/SERVICO_CLIENTE", {
                     method: "GET"
                 });
-                const dataChamados = await response.json()
-                setRepositoryChamados(dataChamados.SEM_GRUPO);
+                const dataChamados = await response.json();
+                setRepositoryChamados(dataChamados);
             } catch (error) {
                 alert(error);
             }
@@ -265,11 +263,11 @@ const RenderizarChamados = () => {
                     )
                 )
             ) : (
-                <p>Sem nenhum chamado nessa aba!</p>
+                <p>Carregando...</p>
             )}
         </>
     );
-};
+}
 
 const RenderizarEquipamentos = ({ search }) => {
     const [repositoryEquipamentos, setRepositoryEquipamentos] = useState([]);
@@ -278,7 +276,7 @@ const RenderizarEquipamentos = ({ search }) => {
         const inicializarComponente = async () => {
             try {
                 const dataEquipamentos = await fetchApi('/tables/equipamentos');
-                setRepositoryEquipamentos(dataEquipamentos.SEM_GRUPO || dataEquipamentos);
+                setRepositoryEquipamentos(dataEquipamentos);
             } catch (error) {
                 alert(error)
             }
@@ -330,7 +328,7 @@ const GerarRecibos = () => {
         const inicializarComponente = async () => {
             try {
                 const dataClientes = await fetchApi('/tables/clientes');
-                setRepositoryClientes(dataClientes.SEM_GRUPO || dataClientes);
+                setRepositoryClientes(dataClientes);
             } catch (error) {
                 alert(error);
             }
@@ -345,7 +343,7 @@ const GerarRecibos = () => {
             return;
         }
 
-        const listaClientes = repositoryClientes.SEM_GRUPO || repositoryClientes;
+        const listaClientes = repositoryClientes;
         if (listaClientes && listaClientes.length > 0) {
             const cliente = listaClientes.find(c => Number(c.codigo) === Number(codigoCliente));
             if (cliente) {
@@ -424,7 +422,7 @@ const GerarRecibos = () => {
     };
 
     const renderSelecterClient = () => {
-        const listaClientes = repositoryClientes.SEM_GRUPO || repositoryClientes;
+        const listaClientes = repositoryClientes;
         const cliente = listaClientes.find(c => Number(c.codigo) === Number(codigoCliente));
 
         if (!codigoCliente) {
