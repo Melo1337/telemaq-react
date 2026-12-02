@@ -18,17 +18,20 @@ function Market() {
         getApi();
     }, []);
 
+    const listaSegura = Array.isArray(dados) ? dados : [];
+    const produtosAgrupados = Object.groupBy(listaSegura, (item) => item.grupo || 'SEM GRUPO');
+
     return (
         <>
             <section id="produtos">
                 <div className="container">
 
-                    {dados && Object.entries(dados).map(([nomeDaCategoria]) => (
+                    {dados && Object.entries(produtosAgrupados).map(([nomeDaCategoria]) => (
                         <div key={nomeDaCategoria} className={`${nomeDaCategoria} mb-4`}>
                             <h1 className="text-xl font-bold">{nomeDaCategoria}</h1>
                             <div className={`products ${nomeDaCategoria}`}>
 
-                                {dados[nomeDaCategoria].map((product) => (
+                                {produtosAgrupados[nomeDaCategoria].map((product) => (
                                     <div className="product" key={product.codigo}>
                                         <h3 className="text-lg font-bold uppercase">{product.marca}</h3>
                                         <div className="img">
