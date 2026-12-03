@@ -1,12 +1,12 @@
 import localProducts from "../data/json/filter.json";
 
-export const fetchApi = async (value) => {
+export const fetchApi = async (url, method) => {
 
     const token = localStorage.getItem("token");
 
     try {
-        const resp = await fetch(`https://vicarly-undeprived-keira.ngrok-free.dev/api${value}`, {
-            method: 'GET',
+        const resp = await fetch(`https://vicarly-undeprived-keira.ngrok-free.dev/api${url}`, {
+            method: `${method}`,
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': token ? `Bearer ${token}` : ''

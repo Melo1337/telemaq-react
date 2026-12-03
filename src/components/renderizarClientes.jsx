@@ -9,7 +9,7 @@ function RenderizarClientes({ search }) {
 
     useEffect(() => {
         const carregarClientes = async () => {
-            const dataClientes = await fetchApi('/tables/clientes');
+            const dataClientes = await fetchApi('/tables/clientes', "GET");
             setRepositoryClientes(dataClientes.SEM_GRUPO || dataClientes);
         };
 

@@ -12,10 +12,10 @@ function Cliente() {
 
     useEffect(() => {
         const inicializar = async () => {
-            const dataClientes = await fetchApi('/tables/clientes');
+            const dataClientes = await fetchApi('/tables/clientes', "GET");
             setRepositoryClientes(dataClientes.SEM_GRUPO || dataClientes);
 
-            const dataEquipamentos = await fetchApi('/tables/equipamentos')
+            const dataEquipamentos = await fetchApi('/tables/equipamentos', "GET")
             setRepositoryEquipamentos(dataEquipamentos.SEM_GRUPO || dataEquipamentos)
         }
 

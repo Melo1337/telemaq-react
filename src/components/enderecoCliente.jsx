@@ -8,7 +8,7 @@ const ObterDadosEndereco = ({codigoCliente}) => {
     useEffect(()=>{
         const initComponent = async () =>{
             try {
-                const dataClientes = await fetchApi('/tables/clientes')
+                const dataClientes = await fetchApi('/tables/clientes', "GET")
                 setRepositoryClientes(dataClientes)
             } catch (error) {
                 alert(error)

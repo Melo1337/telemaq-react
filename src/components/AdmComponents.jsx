@@ -269,7 +269,7 @@ const RenderizarEquipamentos = ({ search }) => {
     useEffect(() => {
         const inicializarComponente = async () => {
             try {
-                const dataEquipamentos = await fetchApi('/tables/equipamentos');
+                const dataEquipamentos = await fetchApi('/tables/equipamentos', "GET");
                 setRepositoryEquipamentos(dataEquipamentos);
             } catch (error) {
                 alert(error)
@@ -322,7 +322,7 @@ const GerarRecibos = () => {
     useEffect(() => {
         const inicializarComponente = async () => {
             try {
-                const dataClientes = await fetchApi('/tables/clientes');
+                const dataClientes = await fetchApi('/tables/clientes', "GET");
                 setRepositoryClientes(dataClientes);
             } catch (error) {
                 alert(error);
@@ -551,7 +551,7 @@ const GerarRecibos = () => {
             <div>
                 <div>
                     <label htmlFor="">N° NOTA:</label>
-                    <input className="p-2 radious- border border-gray-500 mx-2" placeholder="Numero da nota" onChange={(e) => setNumeroNotaTemporario(Number(e.target.value))} />
+                    <input className="p-2 radious- border border-gray-500 mx-2" type="number" placeholder="Numero da nota" onChange={(e) => setNumeroNotaTemporario(Number(e.target.value))} />
                 </div>
                 <button onClick={handlePrint} className="bg-blue-200 p-2 rounded-lg border-2 border-blue-400 bold font-bold text-slate-500 m-8 w-56">imprimir</button>
             </div>
