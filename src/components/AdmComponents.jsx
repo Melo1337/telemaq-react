@@ -82,19 +82,9 @@ const Chamado = ({ chamado, repositoryCliente, setRepositoryChamados }) => {
                     </div>
 
                     <div className="flex justify-between">
-                        <p>
-                            <strong>Data: </strong>
-                            {chamado.data_entrada
-                                ?.split('T')[0]
-                                .split('-')
-                                .reverse()
-                                .join('/')}
-                        </p>
+                        <p><strong>Data: </strong>{chamado.data_entrada?.split('T')[0].split('-').reverse().join('/')}</p>
 
-                        <p>
-                            <strong>O.S. Número: </strong>
-                            {chamado.codigo}
-                        </p>
+                        <p><strong>O.S. Número: </strong>{chamado.codigo}</p>
                     </div>
 
                     <hr className="border-none h-[2px] bg-[#bdbdbd] my-2" />
@@ -103,15 +93,9 @@ const Chamado = ({ chamado, repositoryCliente, setRepositoryChamados }) => {
                         <div className="sm:flex sm:justify-between">
 
                             <div>
-                                <p>
-                                    <strong>Cliente: </strong>
-                                    {chamado.nome_cliente}
-                                </p>
+                                <p><strong>Cliente: </strong>{chamado.nome_cliente}</p>
 
-                                <p>
-                                    <strong>Solicitante: </strong>
-                                    {chamado.solicitante}
-                                </p>
+                                <p><strong>Solicitante: </strong>{chamado.solicitante}</p>
                             </div>
 
                             {clienteEncontrado && (
@@ -224,7 +208,7 @@ const Chamado = ({ chamado, repositoryCliente, setRepositoryChamados }) => {
 const RenderizarChamados = () => {
 
     const [repositoryChamados, setRepositoryChamados] = useState([]);
-    const [repositoryCliente] = useState([]);
+    const [repositoryCliente, setRepositoryClientes] = useState([]);
     const [statusAtual, setStatusAtual] = useState('ORÇAMENTO');
 
     const chamadosFiltrados = repositoryChamados.filter(chamado => chamado.status === statusAtual);
@@ -240,6 +224,16 @@ const RenderizarChamados = () => {
                 setRepositoryChamados(dataChamados);
             } catch (error) {
                 alert(error);
+            }
+
+            try {
+                const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/tables/clientes", {
+                    method: "GET"
+                })
+                const responseJson = await response.json()
+                setRepositoryClientes(responseJson)
+            } catch (error) {
+                
             }
         };
 
@@ -315,6 +309,7 @@ const GerarRecibos = () => {
     const [inputCodigo, setInputCodigo] = useState("");
     const [inputValor, setInputValor] = useState("");
     const [inputNumeroNota, setNumeroNota] = useState(0);
+    const [inputNumeroNotaTemporario, setNumeroNotaTemporario] = useState(0);
     const [codigoCliente, setCodigoCliente] = useState("");
     const [nomeCliente, setNomeCliente] = useState("");
     const [setor, setInputSetor] = useState("");
@@ -334,6 +329,17 @@ const GerarRecibos = () => {
             }
         };
         inicializarComponente();
+
+        const getCounter = async () => {
+            try {
+                const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/counter")
+                const dados = await response.json()
+                setNumeroNota(dados)
+                setNumeroNotaTemporario(dados)
+            } catch (error) {
+                alert(error);
+            }
+        }
         getCounter()
     }, []);
 
@@ -364,36 +370,53 @@ const GerarRecibos = () => {
         }
     });
 
-    const getCounter = async () => {
-        try {
-            const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/counter")
-            const dados = await response.json()
-            setNumeroNota(dados)
-        } catch (error) {
-            alert(error);
-        }
-    }
-
     const updateCounter = async () => {
+        console.log(inputNumeroNota)
+        console.log(inputNumeroNotaTemporario)
+
         let proximoNumero = inputNumeroNota + 1
-        try {
-            const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/counter", {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ novoValor: proximoNumero })
-            })
 
-            if (!response.ok) {
-                throw new Error("Erro ao atualizar Numero da nota");
+        if (inputNumeroNotaTemporario !== inputNumeroNota) {
+            const resposta = window.confirm("Você deseja mudar o contador para o numero que escreveu?")
+            if (resposta) {
+                try {
+                    const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/counter", {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ novoValor: inputNumeroNotaTemporario })
+                    })
+                    setNumeroNota(inputNumeroNotaTemporario)
+                    alert("Numero da nota atualizado!")
+
+                    if (!response.ok) {
+                        alert("Erro ao atualizar Numero da nota");
+                    }
+
+                } catch (error) {
+                    console.error("Erro ao atualizar contador:", error);
+                    throw error;
+                }
+            } else {
+                alert("Numero da nota não foi atualizado!")
             }
+        } else {
+            setNumeroNotaTemporario(proximoNumero)
+            try {
+                const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/counter", {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ novoValor: proximoNumero })
+                })
+                setNumeroNota(proximoNumero)
 
-            const dados = await response.json();
-            getCounter()
-            return dados.counter;
+                if (!response.ok) {
+                    alert("Erro ao atualizar Numero da nota");
+                }
 
-        } catch (error) {
-            console.error("Erro ao atualizar contador:", error);
-            throw error;
+            } catch (error) {
+                console.error("Erro ao atualizar contador:", error);
+                throw error;
+            }
         }
     }
 
@@ -496,7 +519,7 @@ const GerarRecibos = () => {
                 <p className="text-red-700 text-xl text-center font-bold">Recibo válido com comprovação de pagamento</p>
                 <div className="flex justify-between *:font-bold *:text-xl">
                     <p>Emissão: {getPrimeiroDiaUtil(ano, mes).toLocaleDateString('pt-BR')}</p>
-                    <p>Nº: {inputNumeroNota}</p>
+                    <p>Nº: {inputNumeroNotaTemporario ? inputNumeroNotaTemporario : inputNumeroNota}</p>
                 </div>
                 <div>
                     {renderSelecterClient()}
@@ -528,7 +551,7 @@ const GerarRecibos = () => {
             <div>
                 <div>
                     <label htmlFor="">N° NOTA:</label>
-                    <input className="p-2 radious- border border-gray-500 mx-2" placeholder="Numero da nota" onChange={(e) => setNumeroNota(Number(e.target.value))} />
+                    <input className="p-2 radious- border border-gray-500 mx-2" placeholder="Numero da nota" onChange={(e) => setNumeroNotaTemporario(Number(e.target.value))} />
                 </div>
                 <button onClick={handlePrint} className="bg-blue-200 p-2 rounded-lg border-2 border-blue-400 bold font-bold text-slate-500 m-8 w-56">imprimir</button>
             </div>
