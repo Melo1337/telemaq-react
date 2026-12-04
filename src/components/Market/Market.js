@@ -38,10 +38,10 @@ function Market() {
                                             <img 
                                                 src={product.codigo ? `/img/products/${product.codigo}.webp` : '/img/no-image.webp'} 
                                                 alt={product.nome}
-                                                onError={(e) => {
+                                                /* onError={(e) => {
                                                     e.target.onerror = null; 
                                                     e.target.src = '/img/imagem-nao-disponivel.webp';
-                                                }}
+                                                }  }*/
                                             />
                                         </div>
                                         <p className="descricao"><strong>Compativel: </strong>{product.descricao}</p>
