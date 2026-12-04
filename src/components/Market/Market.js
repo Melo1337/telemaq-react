@@ -20,6 +20,7 @@ function Market() {
 
     const listaSegura = Array.isArray(dados) ? dados : [];
     const produtosAgrupados = Object.groupBy(listaSegura, (item) => item.grupo || 'SEM GRUPO');
+    const token = localStorage.getItem("token");
 
     return (
         <>
@@ -35,20 +36,21 @@ function Market() {
                                     <div className="product" key={product.codigo}>
                                         <h3 className="text-lg font-bold uppercase">{product.marca}</h3>
                                         <div className="img">
-                                            <img 
-                                                src={product.codigo ? `/img/products/${product.codigo}.webp` : '/img/no-image.webp'} 
-                                                alt={product.nome}
+                                            <img src={product.codigo ? `/img/products/${product.codigo}.webp` : '/img/no-image.webp'} alt={product.nome}
                                                 /* onError={(e) => {
                                                     e.target.onerror = null; 
                                                     e.target.src = '/img/imagem-nao-disponivel.webp';
                                                 }  }*/
                                             />
                                         </div>
-                                        <p className="descricao"><strong>Compativel: </strong>{product.descricao}</p>
+                                        <p className="descricao"><strong>Compatível: </strong>{product.descricao}</p>
                                         <p className="lines">___________________________________</p>
-                                        <p>Quantidade disponivel: {product.estoque}</p>
+                                        <p>Quantidade disponível: {product.estoque}</p>
 
-                                        <p>codigo: {product.codigo}</p>
+                                        <div className={token ? "flex justify-evenly w-full" : ""}>
+                                            <p>código: {product.codigo}</p>
+                                            {token && <p>Preço: {product.preco_venda}</p>}
+                                        </div>
 
                                         <div className="buttons">
                                             <ButtomWhatsapp texto={"Comprar"} link={`Olá! Gostaria de saber mais sobre o ${product.marca} que está anunciada no site!`} />
