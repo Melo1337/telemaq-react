@@ -217,7 +217,7 @@ const RenderizarChamados = () => {
 
         const inicializarComponente = async () => {
             try {
-                const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/tables/SERVICO_CLIENTE", {
+                const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/chamados", {
                     method: "GET"
                 });
                 const dataChamados = await response.json();
@@ -233,7 +233,7 @@ const RenderizarChamados = () => {
                 const responseJson = await response.json()
                 setRepositoryClientes(responseJson)
             } catch (error) {
-                
+
             }
         };
 
@@ -313,6 +313,8 @@ const GerarRecibos = () => {
     const [codigoCliente, setCodigoCliente] = useState("");
     const [nomeCliente, setNomeCliente] = useState("");
     const [setor, setInputSetor] = useState("");
+    const [recibo, setRecibo] = useState("locacao");
+    const [estaMarcado, setEstaMarcado] = useState("");
 
     const dataAtual = new Date();
 
@@ -490,9 +492,17 @@ const GerarRecibos = () => {
         }
     };
 
+    const handleChangeData = () => {
+        setEstaMarcado("yes")
+    }
+
     return (
         <div className="flex flex-col items-center justify-center">
             <form onSubmit={handleInserirCliente} className="*:p-2 *:radious- *:border *:border-gray-500 *:mx-2">
+                <select value={recibo} onChange={(e) => setRecibo(e.target.value)}>
+                    <option value="locacao">Locação</option>
+                    <option value="comercial">Comercial</option>
+                </select>
                 <input placeholder="Codigo do cliente" value={inputCodigo} onChange={(e) => setInputCodigo(e.target.value)} />
                 <input placeholder="Valor da nota" value={inputValor} onChange={(e) => setInputValor(e.target.value)} />
                 {codigoCliente === "94" ? <input placeholder="Escreva o setor" value={setor} onChange={(e) => setInputSetor(e.target.value)} /> : ""}
@@ -503,9 +513,9 @@ const GerarRecibos = () => {
                 <h1 className="text-center font-black text-4xl text-blue-800 mb-2">TELEMAQ COPIADORAS</h1>
                 <div className="flex">
                     <div className="w-1/2">
-                        <p className="text-xl font-bold">RECIBO DE LOCAÇÃO</p>
-                        <p className="font-semibold">ALUGUEL DE IMPRESSORA E MULTIFUNCIONAL</p>
-                        <p>Natureza da Operação: Locação</p>
+                        {recibo === "locacao" ? <p className="text-xl font-bold">RECIBO DE LOCAÇÃO</p> : <p className="text-3xl font-bold">RECIBO COMERCIAL</p>}
+                        <p className="font-semibold">{recibo === "locacao" ? "ALUGUEL DE IMPRESSORA E MULTIFUNCIONAL" : ""}</p>
+                        <p className="font-semibold">{recibo === "locacao" ? "Natureza da Operação: Locação" : "Natureza da Operação: Venda"}</p>
                         <p>{"(32)98419-5001"} / {"(32)98801-5053"}</p>
                     </div>
                     <div className="w-1/2">
@@ -543,15 +553,25 @@ const GerarRecibos = () => {
                                     <td></td>
                                 </tr>
                             ))}
-                        </tbody>
-                    </table>
+                        </tbody></table>
                 </div>
                 <p className="float-right font-bold underline text-xl">Total deste recibo: {inputValor ? (`R$ ${inputValor}`) : "R$ 0,00"}</p>
             </div>
             <div>
                 <div>
-                    <label htmlFor="">N° NOTA:</label>
-                    <input className="p-2 radious- border border-gray-500 mx-2" type="number" placeholder="Numero da nota" onChange={(e) => setNumeroNotaTemporario(Number(e.target.value))} />
+                    <div>
+                        <div>
+                            <label>
+                                <input type="checkbox" setEstaMarcado={estaMarcado} onChange={handleChangeData}/>Primeiro Dia util</label>
+                            {estaMarcado && (
+                                <p>Você marcou a caixa! Agora pode continuar.</p>
+                            )}
+                    </div>
+                    <div>
+                        <label htmlFor="">N° NOTA:</label>
+                        <input className="p-2 radious- border border-gray-500 mx-2" type="number" placeholder="Numero da nota" onChange={(e) => setNumeroNotaTemporario(Number(e.target.value))} />
+                    </div>
+                </div>
                 </div>
                 <button onClick={handlePrint} className="bg-blue-200 p-2 rounded-lg border-2 border-blue-400 bold font-bold text-slate-500 m-8 w-56">imprimir</button>
             </div>
