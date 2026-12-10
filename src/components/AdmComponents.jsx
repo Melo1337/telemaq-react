@@ -314,9 +314,9 @@ const GerarRecibos = () => {
     const [nomeCliente, setNomeCliente] = useState("");
     const [setor, setInputSetor] = useState("");
     const [recibo, setRecibo] = useState("locacao");
-    const [estaMarcado, setEstaMarcado] = useState("");
+    const [estaMarcado, setEstaMarcado] = useState("no");
 
-    const dataAtual = new Date();
+    const dataAtual = new Date()
 
     const ano = dataAtual.getFullYear();
     const mes = dataAtual.getMonth();
@@ -373,8 +373,6 @@ const GerarRecibos = () => {
     });
 
     const updateCounter = async () => {
-        console.log(inputNumeroNota)
-        console.log(inputNumeroNotaTemporario)
 
         let proximoNumero = inputNumeroNota + 1
 
@@ -493,20 +491,22 @@ const GerarRecibos = () => {
     };
 
     const handleChangeData = () => {
-        setEstaMarcado("yes")
+        if (estaMarcado === "yes") {
+            setEstaMarcado("no")
+        }
+
+        if (estaMarcado === "no") {
+            setEstaMarcado("yes")
+        }
     }
 
     return (
         <div className="flex flex-col items-center justify-center">
-            <form onSubmit={handleInserirCliente} className="*:p-2 *:radious- *:border *:border-gray-500 *:mx-2">
-                <select value={recibo} onChange={(e) => setRecibo(e.target.value)}>
-                    <option value="locacao">Locação</option>
-                    <option value="comercial">Comercial</option>
-                </select>
+            <form onSubmit={handleInserirCliente} className="*:p-2 *:mx-2 *:border-b-2 *:border-gray-300">
                 <input placeholder="Codigo do cliente" value={inputCodigo} onChange={(e) => setInputCodigo(e.target.value)} />
                 <input placeholder="Valor da nota" value={inputValor} onChange={(e) => setInputValor(e.target.value)} />
                 {codigoCliente === "94" ? <input placeholder="Escreva o setor" value={setor} onChange={(e) => setInputSetor(e.target.value)} /> : ""}
-                <button type="submit">Inserir</button>
+                <button className="hidden" type="submit">Inserir</button>
             </form>
 
             <div ref={contentDocument} className="w-[800px] p-8 border *:mb-4 bg-white">
@@ -528,7 +528,7 @@ const GerarRecibos = () => {
                 <p className="font-semibold text-red-700 text-sm text-center">DISPENSADA DE EMISSÃO DE NOTA FISCAL DE SERVIÇO CONFORME LEI COMPLEMENTAR 116 DE 31/07/2003</p>
                 <p className="text-red-700 text-xl text-center font-bold">Recibo válido com comprovação de pagamento</p>
                 <div className="flex justify-between *:font-bold *:text-xl">
-                    <p>Emissão: {getPrimeiroDiaUtil(ano, mes).toLocaleDateString('pt-BR')}</p>
+                    <p>Emissão: {estaMarcado === "yes" ? getPrimeiroDiaUtil(ano, mes).toLocaleDateString('pt-BR') : dataAtual.toLocaleDateString('pt-BR')}</p>
                     <p>Nº: {inputNumeroNotaTemporario ? inputNumeroNotaTemporario : inputNumeroNota}</p>
                 </div>
                 <div>
@@ -557,24 +557,24 @@ const GerarRecibos = () => {
                 </div>
                 <p className="float-right font-bold underline text-xl">Total deste recibo: {inputValor ? (`R$ ${inputValor}`) : "R$ 0,00"}</p>
             </div>
-            <div>
+            <div className="flex justify-evenly w-full mt-3">
                 <div>
-                    <div>
-                        <div>
-                            <label>
-                                <input type="checkbox" setEstaMarcado={estaMarcado} onChange={handleChangeData}/>Primeiro Dia util</label>
-                            {estaMarcado && (
-                                <p>Você marcou a caixa! Agora pode continuar.</p>
-                            )}
-                    </div>
-                    <div>
-                        <label htmlFor="">N° NOTA:</label>
-                        <input className="p-2 radious- border border-gray-500 mx-2" type="number" placeholder="Numero da nota" onChange={(e) => setNumeroNotaTemporario(Number(e.target.value))} />
-                    </div>
+                    <select className="border-b-2 border-gray-300 bg-white" value={recibo} onChange={(e) => setRecibo(e.target.value)}>
+                        <option value="locacao">Locação</option>
+                        <option value="comercial">Comercial</option>
+                    </select>
                 </div>
+
+                <div>
+                    <label className="flex justify-center">
+                        <input type="checkbox" onChange={handleChangeData} className="w-6 h-6 mr-2"/>Primeiro Dia util
+                    </label>
                 </div>
-                <button onClick={handlePrint} className="bg-blue-200 p-2 rounded-lg border-2 border-blue-400 bold font-bold text-slate-500 m-8 w-56">imprimir</button>
+                <div>
+                    <input className="border-b-2 border-gray-300" type="number" placeholder="N° Nota" onChange={(e) => setNumeroNotaTemporario(Number(e.target.value))} />
+                </div>
             </div>
+            <button onClick={handlePrint} className="bg-blue-400 p-2 hover:bg-blue-500 rounded-lg border-2 bold font-bold text-white m-8 w-56">IMPRIMIR</button>
         </div>
     );
 };
