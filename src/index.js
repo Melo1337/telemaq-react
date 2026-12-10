@@ -1,7 +1,7 @@
 import './index.css'
-import App from './pages/home/App.js';
-import Printer from './pages/Printer/Printer.js';
-import Tutoriais from './pages/Tutoriais/Tutoriais.js';
+import App from './pages/home/App.jsx';
+import Printer from './pages/Printer.jsx';
+import Tutoriais from './pages/Tutoriais.jsx';
 import Resultado from './pages/searchBar.jsx';
 import Control from './pages/Control.jsx';
 import Login from './pages/Login.jsx';

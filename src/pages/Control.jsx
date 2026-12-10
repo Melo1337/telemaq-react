@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Header from "./../components/Header/Header";
+import Header from "../components/Header";
 import axios from "axios";
 import { RenderizarChamados, RenderizarEquipamentos, GerarRecibos } from '../components/AdmComponents'
 import RenderizarClientes from '../components/renderizarClientes'

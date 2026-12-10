@@ -1,4 +1,4 @@
-import Header from '../components/Header/Header';
+import Header from '../components/Header';
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios'

@@ -1,9 +1,9 @@
 import { useSearchParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import Header from '../components/Header/Header';
-import Footer from '../components/Footer/Footer';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 import { fetchApi } from '../services/requestApiDataBase';
-import ButtomWhatsapp from '../components/ButtomWhatsapp/ButtomWhatsapp';
+import ButtomWhatsapp from '../components/ButtomWhatsapp';
 
 function Resultado() {
   const [searchParams] = useSearchParams();

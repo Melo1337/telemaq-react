@@ -1,4 +1,4 @@
-import Header from "../components/Header/Header"
+import Header from "../components/Header"
 import { useParams } from 'react-router-dom';
 import { fetchApi } from '../services/requestApiDataBase'
 import { useEffect, useState } from "react";
