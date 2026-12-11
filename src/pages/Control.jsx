@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import axios from "axios";
-import { RenderizarChamados, RenderizarEquipamentos, GerarRecibos } from '../components/AdmComponents'
+import RenderizarChamados from '../components/RenderizarChamados'
+import RenderizarEquipamentos from '../components/RenderizarEquipamentos'
 import RenderizarClientes from '../components/renderizarClientes'
+import RenderRecibos from '../components/RenderRecibos'
 
 const Chamados = () => {
     const navigate = useNavigate();
@@ -82,7 +84,7 @@ const Chamados = () => {
                     {abaAtiva === 'chamados' && <RenderizarChamados />}
                     {abaAtiva === 'clientes' && <RenderizarClientes search={search} />}
                     {abaAtiva === 'equipamentos' && <RenderizarEquipamentos search={search} />}
-                    {abaAtiva === 'recibos' && <GerarRecibos />}
+                    {abaAtiva === 'recibos' && <RenderRecibos />}
                     {/*{abaAtiva === 'contador' && <RenderizarContador />}*/}
                 </div>
             </section>
