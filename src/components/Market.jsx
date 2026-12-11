@@ -20,7 +20,7 @@ function Market() {
 
     const listaSegura = Array.isArray(dados) ? dados : [];
     const produtosAgrupados = Object.groupBy(listaSegura, (item) => item.grupo || 'SEM GRUPO');
-    const token = localStorage.getItem("token");
+    /*const token = localStorage.getItem("token"); */
 
     return (
         <>
@@ -54,7 +54,7 @@ function Market() {
                                             <p>Código: {product.codigo}</p>
                                         </div>
 
-                                        {/* {token && <p>Preço: {product.preco_venda}</p>} */}
+                                        {/*token && <p>Preço: {product.preco_venda}</p> */}
                                         
                                         <div className="w-full [&_.btn]:p-[2px] [&_.btn]:mt-[5px]">
                                             <ButtomWhatsapp texto={"Comprar"} link={`Olá! Gostaria de saber mais sobre o ${product.marca} que está anunciada no site!`} styleAdd='py-1'/>
