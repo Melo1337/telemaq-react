@@ -12,7 +12,7 @@ function Header() {
   const [busca, setBusca] = useState('')
 
   return (
-    <header className="sticky top-0 z-[1000] bg-[var(--white)] shadow-[0_2px_10px_rgba(0,0,0,0.1)] w-full">
+    <header className="flex sticky top-0 bg-white shadow-md w-full h-16">
       <div className="container mx-auto flex justify-between items-center py-[15px]">
         <Link to="/" onClick={closeMenu}>
           <div className="flex items-center">
@@ -34,7 +34,7 @@ function Header() {
           </Link>
         </form>
 
-        <nav>
+        <nav className="h-full flex items-center">
           <ul className={`flex list-none mt-[-16px] ${isOpen ? 'flex flex-col absolute top-full left-0 w-full bg-[var(--white)] p-5 shadow-lg gap-4' : 'hidden md:flex'}`}>
             {location.pathname === '/' ? (
               <>

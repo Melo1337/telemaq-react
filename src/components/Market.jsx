@@ -25,7 +25,7 @@ function Market() {
     return (
         <>
             <section id="produtos">
-                <div className="container">
+                <div className="w-[90%] max-w-[1200px] mx-auto px-[15px] pt-4">
                     {dados && Object.entries(produtosAgrupados).map(([nomeDaCategoria]) => (
                         <div key={nomeDaCategoria} className={`${nomeDaCategoria} mb-4`}>
                             <h1 className="text-xl font-bold">{nomeDaCategoria}</h1>
@@ -48,15 +48,16 @@ function Market() {
                                         </p>
 
                                         <p className="mt-[-1rem]">___________________________________</p>
-                                        <p>Quantidade disponível: {product.estoque}</p>
 
-                                        <div className={token ? "flex justify-evenly w-full" : ""}>
-                                            <p>código: {product.codigo}</p>
-                                            {token && <p>Preço: {product.preco_venda}</p>}
+                                        <div className="flex justify-evenly w-full mb-1">
+                                            <p>Disponível: {product.estoque}</p>
+                                            <p>Código: {product.codigo}</p>
                                         </div>
 
+                                        {token && <p>Preço: {product.preco_venda}</p>}
+                                        
                                         <div className="w-full [&_.btn]:p-[2px] [&_.btn]:mt-[5px]">
-                                            <ButtomWhatsapp texto={"Comprar"} link={`Olá! Gostaria de saber mais sobre o ${product.marca} que está anunciada no site!`} />
+                                            <ButtomWhatsapp texto={"Comprar"} link={`Olá! Gostaria de saber mais sobre o ${product.marca} que está anunciada no site!`} styleAdd='py-1'/>
                                         </div>
                                     </div>
                                 ))}
@@ -81,9 +82,8 @@ function Market() {
                                         <p><strong>R$ {product.preco},00</strong></p>
 
                                         <div className="w-full [&_.btn]:p-[2px] [&_.btn]:mt-[5px]">
-                                            <ButtomWhatsapp texto={"Comprar"} link={`Olá! Gostaria de saber mais sobre a impressora ${product.nome} que está anunciada no site!`} />
-                                            <Link to={`/impressoras/${product.nome}`} state={{ id: index }}>
-                                                <ButtomWhatsapp texto={"Ver detalhes"} />
+                                            <Link to={`/impressoras/${product.nome}`} state={{ id: index }} >
+                                                <ButtomWhatsapp texto={"Ver detalhes"} styleAdd='p-1'/>
                                             </Link>
                                         </div>
                                     </div>

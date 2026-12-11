@@ -1,4 +1,3 @@
-
 import Market from './Market.jsx'
 import ButtomWhatsapp from './ButtomWhatsapp.jsx'
 
@@ -16,11 +15,11 @@ function Body() {
                     <p className="text-base sm:text-[1.2rem] max-w-[700px] mx-auto mb-[30px]">
                         Oferecemos as melhores soluções em equipamentos de impressão para sua empresa com planos flexíveis e suporte especializado.
                     </p>
-                    <ButtomWhatsapp texto="Solicitar Orçamento" link="Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20de%20loca%C3%A7%C3%A3o!" />
+                    <ButtomWhatsapp texto="Solicitar Orçamento" link="Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20de%20loca%C3%A7%C3%A3o!" styleAdd="p-3"/>
                 </div>
             </section>
 
-            <Market />
+            <Market/>
 
             <section id="servicos" className="py-8 bg-[var(--light)]">
                 <div className="container mx-auto px-4">
