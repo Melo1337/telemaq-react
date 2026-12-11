@@ -20,7 +20,7 @@ function Market() {
 
     const listaSegura = Array.isArray(dados) ? dados : [];
     const produtosAgrupados = Object.groupBy(listaSegura, (item) => item.grupo || 'SEM GRUPO');
-    const token = localStorage.getItem("token");
+    /*const token = localStorage.getItem("token"); */
 
     return (
         <>
