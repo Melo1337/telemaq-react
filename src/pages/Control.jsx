@@ -63,11 +63,6 @@ const Chamados = () => {
                     <div className="hidden md:flex" onClick={() => alternarAba('recibos')}>
                         <h1>Recibos Locação</h1>
                     </div>
-
-                    {/*<div onClick={() => alternarAba('contador')}>
-                        <h1>Contadores</h1>
-                        <i className="fa-solid fa-screwdriver-wrench"></i>
-                    </div>*/}
                 </div>
 
                 <div className="flex flex-col items-center w-full">
@@ -85,7 +80,6 @@ const Chamados = () => {
                     {abaAtiva === 'clientes' && <RenderizarClientes search={search} />}
                     {abaAtiva === 'equipamentos' && <RenderizarEquipamentos search={search} />}
                     {abaAtiva === 'recibos' && <RenderRecibos />}
-                    {/*{abaAtiva === 'contador' && <RenderizarContador />}*/}
                 </div>
             </section>
         </>

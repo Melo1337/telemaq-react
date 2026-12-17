@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import ObterDadosEndereco from './../components/enderecoCliente'
 import { useReactToPrint } from 'react-to-print';
+import FloatTab from '../components/FloatingTab'
 
 const Chamado = ({ chamado, repositoryCliente, setRepositoryChamados }) => {
     const contentRef = useRef(null);
@@ -204,11 +205,14 @@ const Chamado = ({ chamado, repositoryCliente, setRepositoryChamados }) => {
     }
 };
 
-function RenderizarChamados () {
+function RenderizarChamados() {
 
     const [repositoryChamados, setRepositoryChamados] = useState([]);
     const [repositoryCliente, setRepositoryClientes] = useState([]);
+    const [repositoryEquipamentos, setRepositoryEquipamentos] = useState([]);
     const [statusAtual, setStatusAtual] = useState('ORÇAMENTO');
+    const [search, setSearch] = useState('');
+    const [cliente, setCliente] = useState(null);
 
     const chamadosFiltrados = repositoryChamados.filter(chamado => chamado.status === statusAtual);
     /* const numberNewOS = repositoryChamados[0].codigo + 1 */
@@ -233,7 +237,17 @@ function RenderizarChamados () {
                 const responseJson = await response.json()
                 setRepositoryClientes(responseJson)
             } catch (error) {
+                console.error(error)
+            }
 
+            try {
+                const response = await fetch('https://vicarly-undeprived-keira.ngrok-free.dev/api/tables/equipamentos', {
+                    method: "GET"    
+                })
+                const responseJson = await response.json()
+                setRepositoryEquipamentos(responseJson)
+            } catch (error) {
+                console.error(error)
             }
         };
 
@@ -241,13 +255,8 @@ function RenderizarChamados () {
 
     }, []);
 
-    const searchClient = () => {
-        return <p>ok</p>
-    }
-    
-    const searchEquip = () => {
-        return <p>ok</p>
-    }
+    const termo = search.toLowerCase()
+    const filterClient = (search !== '') ? (repositoryCliente.filter(cliente => cliente.nome?.toLowerCase().includes(termo) || cliente.nome_fantasia?.toLowerCase().includes(termo))) : repositoryCliente
 
     return (
         <>
@@ -266,19 +275,20 @@ function RenderizarChamados () {
                 )
             ) : statusAtual && statusAtual === 'NOVO' ? (
                 <div>
-                    <p>O.S Externa n° {/* numberNewOS */}</p>
+
+                    <p>O.S Externa n° { }</p>
 
                     <div className="*:border">
                         Cliente
-                        <input type="number" placeholder="000000"/>
-                        <button onClick={searchClient}>Pesquisar</button>
-                        <input type="text" />
+                        <input type="number" placeholder="000000" onChange={(e) => setSearch(e.target.value)} value={cliente ? cliente.codigo : ""} />
+                        <input type="text" value={cliente ? cliente.nome : ""} />
+                        <FloatTab list={repositoryCliente} onSelectCliente={setCliente}/>
                     </div>
                     <div className="*:border">
                         Equipamento
-                        <input type="number" placeholder="000000"/>
-                        <button onClick={searchEquip}>Pesquisar</button>
+                        <input type="number" placeholder="000000" />
                         <input type="text" />
+                        <FloatTab list={repositoryEquipamentos} onSelectCliente={setCliente}/>
                     </div>
 
                     Solicitante <input type="text" className="border" />
