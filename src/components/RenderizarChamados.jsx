@@ -213,6 +213,7 @@ function RenderizarChamados() {
     const [statusAtual, setStatusAtual] = useState('ORÇAMENTO');
     const [search, setSearch] = useState('');
     const [cliente, setCliente] = useState(null);
+    const [equip, setEquip] = useState(null);
 
     const chamadosFiltrados = repositoryChamados.filter(chamado => chamado.status === statusAtual);
     /* const numberNewOS = repositoryChamados[0].codigo + 1 */
@@ -282,13 +283,13 @@ function RenderizarChamados() {
                         Cliente
                         <input type="number" placeholder="000000" onChange={(e) => setSearch(e.target.value)} value={cliente ? cliente.codigo : ""} />
                         <input type="text" value={cliente ? cliente.nome : ""} />
-                        <FloatTab list={repositoryCliente} onSelectCliente={setCliente}/>
+                        <FloatTab list={repositoryCliente} onSelect={setCliente}/>
                     </div>
                     <div className="*:border">
                         Equipamento
-                        <input type="number" placeholder="000000" />
-                        <input type="text" />
-                        <FloatTab list={repositoryEquipamentos} onSelectCliente={setCliente}/>
+                        <input type="number" placeholder="000000" value={equip ? equip.codigo : ""}/>
+                        <input type="text" value={equip ? equip.modelo : ""}/>
+                        <FloatTab list={repositoryEquipamentos} onSelect={setEquip} />
                     </div>
 
                     Solicitante <input type="text" className="border" />
