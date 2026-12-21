@@ -1,6 +1,7 @@
 import { fetchApi } from "../services/requestApiDataBase";
 import { useReactToPrint } from 'react-to-print';
 import { useEffect, useState, useRef } from "react";
+import {getDataNow , getPrimeiroDiaUtil} from "../services/data";
 
 function RenderRecibos () {
     const [repositoryClientes, setRepositoryClientes] = useState([]);
@@ -13,11 +14,6 @@ function RenderRecibos () {
     const [setor, setInputSetor] = useState("");
     const [recibo, setRecibo] = useState("locacao");
     const [estaMarcado, setEstaMarcado] = useState("no");
-
-    const dataAtual = new Date()
-
-    const ano = dataAtual.getFullYear();
-    const mes = dataAtual.getMonth();
 
     useEffect(() => {
         const inicializarComponente = async () => {
@@ -118,18 +114,7 @@ function RenderRecibos () {
         }
     }
 
-    function getPrimeiroDiaUtil(ano, mes) {
-        let data = new Date(ano, mes, 1);
-        const diaDaSemana = data.getDay();
-
-        if (diaDaSemana === 6) {
-            data.setDate(data.getDate() + 2);
-        } else if (diaDaSemana === 0) {
-            data.setDate(data.getDate() + 1);
-        }
-
-        return data;
-    }
+    
 
     const handleInserirCliente = (e) => {
         e.preventDefault();
@@ -226,7 +211,7 @@ function RenderRecibos () {
                 <p className="font-semibold text-red-700 text-sm text-center">DISPENSADA DE EMISSÃO DE NOTA FISCAL DE SERVIÇO CONFORME LEI COMPLEMENTAR 116 DE 31/07/2003</p>
                 <p className="text-red-700 text-xl text-center font-bold">Recibo válido com comprovação de pagamento</p>
                 <div className="flex justify-between *:font-bold *:text-xl">
-                    <p>Emissão: {estaMarcado === "yes" ? getPrimeiroDiaUtil(ano, mes).toLocaleDateString('pt-BR') : dataAtual.toLocaleDateString('pt-BR')}</p>
+                    <p>Emissão: {estaMarcado === "yes" ? getPrimeiroDiaUtil(getDataNow("ano"), getDataNow('mes')).toLocaleDateString('pt-BR') : getDataNow()}</p>
                     <p>Nº: {inputNumeroNotaTemporario ? inputNumeroNotaTemporario : inputNumeroNota}</p>
                 </div>
                 <div>

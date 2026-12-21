@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import ObterDadosEndereco from './../components/enderecoCliente'
 import { useReactToPrint } from 'react-to-print';
+import { getDataNow } from "../services/data";
 import FloatTab from '../components/FloatingTab'
 
 const Chamado = ({ chamado, repositoryCliente, setRepositoryChamados }) => {
@@ -216,7 +217,7 @@ function RenderizarChamados() {
     const [equip, setEquip] = useState(null);
 
     const chamadosFiltrados = repositoryChamados.filter(chamado => chamado.status === statusAtual);
-    /* const numberNewOS = repositoryChamados[0].codigo + 1 */
+    const numberNewOS = repositoryChamados.length > 0 ? repositoryChamados[0].codigo + 1 : 0;
 
     useEffect(() => {
 
@@ -243,7 +244,7 @@ function RenderizarChamados() {
 
             try {
                 const response = await fetch('https://vicarly-undeprived-keira.ngrok-free.dev/api/tables/equipamentos', {
-                    method: "GET"    
+                    method: "GET"
                 })
                 const responseJson = await response.json()
                 setRepositoryEquipamentos(responseJson)
@@ -253,12 +254,9 @@ function RenderizarChamados() {
         };
 
         inicializarComponente();
-
     }, []);
 
-    const termo = search.toLowerCase()
-    const filterClient = (search !== '') ? (repositoryCliente.filter(cliente => cliente.nome?.toLowerCase().includes(termo) || cliente.nome_fantasia?.toLowerCase().includes(termo))) : repositoryCliente
-
+    
     return (
         <>
             <div className="*:mx-4 mb-4">
@@ -277,29 +275,40 @@ function RenderizarChamados() {
             ) : statusAtual && statusAtual === 'NOVO' ? (
                 <div>
 
-                    <p>O.S Externa n° { }</p>
+                    <p>O.S Externa n° {numberNewOS}</p>
 
                     <div className="*:border">
                         Cliente
                         <input type="number" placeholder="000000" onChange={(e) => setSearch(e.target.value)} value={cliente ? cliente.codigo : ""} />
                         <input type="text" value={cliente ? cliente.nome : ""} />
-                        <FloatTab list={repositoryCliente} onSelect={setCliente}/>
+                        <FloatTab list={repositoryCliente} onSelect={setCliente} />
                     </div>
                     <div className="*:border">
                         Equipamento
-                        <input type="number" placeholder="000000" value={equip ? equip.codigo : ""}/>
-                        <input type="text" value={equip ? equip.modelo : ""}/>
-                        <FloatTab list={repositoryEquipamentos} onSelect={setEquip} />
+                        <input type="number" placeholder="000000" value={equip ? equip.codigo : ""} />
+                        <input type="text" value={equip ? `${equip.marca} ${equip.modelo}` : ""} />
+                        <FloatTab list={repositoryEquipamentos} onSelect={setEquip} client={cliente} />
                     </div>
 
-                    Solicitante <input type="text" className="border" />
+                    <label>Solicitante</label>
+                    <select id="selecao">
+                        <option value="LEANDRO">LEANDRO</option>
+                        <option value="LUCAS">LUCAS</option>
+                    </select>
 
                     <div className="flex *:border">
-                        Data entrada <input type="text" />
-                        Status <input type="text" />
+                        <label htmlFor="">Data entrada</label> <input type="text" value={getDataNow()} />
+                        <label>Status</label>
+                        <select id="selecao">
+                            <option value="ORÇAMENTO">ORÇAMENTO</option>
+                            <option value="APROVADO">APROVADO</option>
+                            <option value="CANCELADO">CANCELADO</option>
+                            <option value="LABORATORIO">LABORATORIO</option>
+                            <option value="CONCLUIDO">CONCLUIDO</option>
+                        </select>
                     </div>
                     <div className="flex *:border">
-                        Saída prevista <input type="text" />
+                        Saída prevista <input type="text" value={getDataNow()} />
                         Obs <input type="text" />
                     </div>
 

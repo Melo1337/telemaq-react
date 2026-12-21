@@ -1,14 +1,15 @@
-import { useState } from "react";
+import { useState } from "react"
 
-function FloatTab({ list, onSelect }) {
+function FloatTab({ list, onSelect, client}) {
 
     const [search, setSearch] = useState('');
-    const [pageStatus, setPageStatus] = useState(false);
-    const [cliente, setClient] = useState('');
+    const [pageStatus, setPageStatus] = useState(false);       
 
     const termo = search.toLowerCase()
     const filterClient = (search !== '') ? (list.filter(cliente => cliente.nome?.toLowerCase().includes(termo) || cliente.nome_fantasia?.toLowerCase().includes(termo))) : list
-    const filterEquip = (cliente) ? (list.filter(equip => equip.descricao?.toLowerCase().includes(search.toLowerCase()))) : list
+    
+    const filterEquip = (search == '') ? (list.filter(equip => equip.descricao?.toLowerCase().includes(client && client.nome.toLowerCase()))) : (list.filter(cliente => cliente.descricao?.toLowerCase().includes(termo)))
+
     if (pageStatus === false) {
         return <button onClick={() => setPageStatus(true)}>BUSCAR</button>
     }
@@ -36,7 +37,6 @@ function FloatTab({ list, onSelect }) {
                             <button onClick={() => {
                                 setPageStatus(false)
                                 onSelect(cliente)
-                                setClient(cliente)
                             }}>SELECIONAR</button>
                         </div>
                     })}
@@ -52,8 +52,9 @@ function FloatTab({ list, onSelect }) {
                 </div>
             </div>
         </div>
-    } else {
-        console.log(cliente)
+    }
+
+    if (Object.keys(list).length < 1000) {
         return <div onClick={() => setPageStatus(false)}
             className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
             <div
@@ -90,7 +91,7 @@ function FloatTab({ list, onSelect }) {
                     </button>
                 </div>
             </div>
-        </div> 
+        </div>
     }
 
 
