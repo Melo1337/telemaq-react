@@ -3,6 +3,7 @@ import ObterDadosEndereco from './../components/enderecoCliente'
 import { useReactToPrint } from 'react-to-print';
 import { getDataNow } from "../services/data";
 import FloatTab from '../components/FloatingTab'
+import criarOrdemServicoModel from '../models/serviceOrders'
 
 const Chamado = ({ chamado, repositoryCliente, setRepositoryChamados }) => {
     const contentRef = useRef(null);
@@ -216,8 +217,13 @@ function RenderizarChamados() {
     const [cliente, setCliente] = useState(null);
     const [equip, setEquip] = useState(null);
 
+    const [solicitante, setSolicitante] = useState(null);
+    const [diagnostico, setDiagnostico] = useState(null);
+    const [statusOs, setStatusOs] = useState(null);
+    const [obs, setObs] = useState(null);
+
     const chamadosFiltrados = repositoryChamados.filter(chamado => chamado.status === statusAtual);
-    const numberNewOS = repositoryChamados.length > 0 ? repositoryChamados[0].codigo + 1 : 0;
+    const numberNewOS = repositoryChamados[0]?.codigo != null ? repositoryChamados[0].codigo + 1 : 0;
 
     useEffect(() => {
 
@@ -227,7 +233,7 @@ function RenderizarChamados() {
                     method: "GET"
                 });
                 const dataChamados = await response.json();
-                setRepositoryChamados(dataChamados);
+                setRepositoryChamados(Array.isArray(dataChamados) ? dataChamados.filter(Boolean) : []);
             } catch (error) {
                 alert(error);
             }
@@ -256,11 +262,46 @@ function RenderizarChamados() {
         inicializarComponente();
     }, []);
 
-    
+    const payload = criarOrdemServicoModel({
+        numberNewOS,
+        cliente,
+        solicitante,
+        equip,
+        diagnostico,
+        statusOs,
+        obs,
+    });
+
+    async function openOS(e) {
+        e.preventDefault();
+
+        try {
+            const response = await fetch("https://vicarly-undeprived-keira.ngrok-free.dev/api/openOS", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(payload),
+            });
+
+            const dados = await response.json();
+
+            if (!response.ok) {
+                throw new Error(dados.message || `Erro HTTP: ${response.status}`);
+            }
+
+            console.log("Resposta do servidor:", dados);
+            alert("Chamado aberto com sucesso!");
+        } catch (error) {
+            console.error("Erro ao abrir OS:", error);
+            alert("Erro ao abrir chamado: " + error.message);
+        }
+    }
+
     return (
         <>
             <div className="*:mx-4 mb-4">
-                <button onClick={() => setStatusAtual('NOVO')}>NOVO</button>
+                <button aria-pressed={statusAtual === 'NOVO'} onClick={() => setStatusAtual('NOVO')} className="aria-pressed:underline underline-offset-4 decoration-2">NOVO</button>
                 <button aria-pressed={statusAtual === 'ORÇAMENTO'} onClick={() => setStatusAtual('ORÇAMENTO')} className="aria-pressed:underline underline-offset-4 decoration-2">ATENDER</button>
                 <button aria-pressed={statusAtual === 'APROVADO'} onClick={() => setStatusAtual('APROVADO')} className="aria-pressed:underline underline-offset-4 decoration-2">EM ATENDIMENTO</button>
                 <button aria-pressed={statusAtual === 'LABORATÓRIO'} onClick={() => setStatusAtual('LABORATÓRIO')} className="aria-pressed:underline underline-offset-4 decoration-2">LABORATÓRIO</button>
@@ -273,47 +314,46 @@ function RenderizarChamados() {
                     )
                 )
             ) : statusAtual && statusAtual === 'NOVO' ? (
-                <div>
-
+                <form onSubmit={openOS}>
                     <p>O.S Externa n° {numberNewOS}</p>
 
                     <div className="*:border">
-                        Cliente
-                        <input type="number" placeholder="000000" onChange={(e) => setSearch(e.target.value)} value={cliente ? cliente.codigo : ""} />
-                        <input type="text" value={cliente ? cliente.nome : ""} />
+                        <label htmlFor="">Cliente</label>
+                        <input type="number" placeholder="000000" onChange={(e) => setSearch(e.target.value)} defaultValue={cliente && cliente.codigo} />
+                        <input type="text" value={cliente && cliente.nome} />
                         <FloatTab list={repositoryCliente} onSelect={setCliente} />
                     </div>
                     <div className="*:border">
-                        Equipamento
-                        <input type="number" placeholder="000000" value={equip ? equip.codigo : ""} />
-                        <input type="text" value={equip ? `${equip.marca} ${equip.modelo}` : ""} />
+                        <label htmlFor="">Equipamento</label>
+                        <input type="number" placeholder="000000" value={equip && equip.codigo} />
+                        <input type="text" value={equip && `${equip.marca} ${equip.modelo}`} />
                         <FloatTab list={repositoryEquipamentos} onSelect={setEquip} client={cliente} />
                     </div>
 
                     <label>Solicitante</label>
-                    <select id="selecao">
-                        <option value="LEANDRO">LEANDRO</option>
-                        <option value="LUCAS">LUCAS</option>
-                    </select>
+                    <input type="text" onChange={(e) => setSolicitante(e.target.value)} />
 
                     <div className="flex *:border">
-                        <label htmlFor="">Data entrada</label> <input type="text" value={getDataNow()} />
+                        <label htmlFor="">Data entrada</label>
+                        <input type="text" value={getDataNow()} />
                         <label>Status</label>
-                        <select id="selecao">
+                        <select id="selecao" value={statusOs} onChange={(e) => setStatusOs(e.target.value)}>
                             <option value="ORÇAMENTO">ORÇAMENTO</option>
                             <option value="APROVADO">APROVADO</option>
                             <option value="CANCELADO">CANCELADO</option>
-                            <option value="LABORATORIO">LABORATORIO</option>
-                            <option value="CONCLUIDO">CONCLUIDO</option>
+                            <option value="LABORATÓRIO">LABORATÓRIO</option>
+                            <option value="CONCLUÍDO">CONCLUÍDO</option>
                         </select>
                     </div>
                     <div className="flex *:border">
-                        Saída prevista <input type="text" value={getDataNow()} />
-                        Obs <input type="text" />
+                        <label htmlFor="">Obs</label>
+                        <input type="text" onChange={(e) => setObs(e.target.value)} />
                     </div>
 
-                    Defeito <input type="text" className="border" />
-                </div>
+                    <label htmlFor="">Defeito</label>
+                    <input type="text" className="border" onChange={(e) => setDiagnostico(e.target.value)} />
+                    <button type="submit">Enviar</button>
+                </form>
             ) : (
                 <p>Carregando...</p>
             )}
