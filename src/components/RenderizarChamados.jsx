@@ -314,30 +314,39 @@ function RenderizarChamados() {
                     )
                 )
             ) : statusAtual && statusAtual === 'NOVO' ? (
-                <form onSubmit={openOS}>
-                    <p>O.S Externa n° {numberNewOS}</p>
+                <form onSubmit={openOS} className="*:mb-2 w-full flex flex-col bg-gray-200 p-2 rounded-md shadow-xl">
+                    <p className="w-full text-center font-bold">O.S Interna n° {numberNewOS}</p>
 
-                    <div className="*:border">
+                    <div className="*:mr-2">
                         <label htmlFor="">Cliente</label>
-                        <input type="number" placeholder="000000" onChange={(e) => setSearch(e.target.value)} defaultValue={cliente && cliente.codigo} />
-                        <input type="text" value={cliente && cliente.nome} />
-                        <FloatTab list={repositoryCliente} onSelect={setCliente} />
+                        <div className="flex w-full">
+                            <input className="input w-14 bg-gray-100" type="number" placeholder="000000" onChange={(e) => setSearch(e.target.value)} defaultValue={cliente && cliente.codigo} />
+                            <input className="input w-full bg-gray-100" type="text" value={cliente && cliente.nome} />
+                            <FloatTab list={repositoryCliente} onSelect={setCliente} />
+                        </div>
                     </div>
                     <div className="*:border">
                         <label htmlFor="">Equipamento</label>
-                        <input type="number" placeholder="000000" value={equip && equip.codigo} />
-                        <input type="text" value={equip && `${equip.marca} ${equip.modelo}`} />
-                        <FloatTab list={repositoryEquipamentos} onSelect={setEquip} client={cliente} />
+                        <div className="flex w-full">
+                            <input className="input w-14 bg-gray-100" type="number" placeholder="000000" value={equip && equip.codigo} />
+                            <input className="input w-full bg-gray-100" type="text" value={equip && `${equip.marca} ${equip.modelo}`} />
+                            <FloatTab list={repositoryEquipamentos} onSelect={setEquip} client={cliente} />
+                        </div>
                     </div>
 
-                    <label>Solicitante</label>
-                    <input type="text" onChange={(e) => setSolicitante(e.target.value)} />
+                    <div>
+                        <label>Solicitante:</label>
+                        <input className="input bg-gray-200 w-[70%]" type="text" onChange={(e) => setSolicitante(e.target.value)} />
+                    </div>
 
                     <div className="flex *:border">
-                        <label htmlFor="">Data entrada</label>
-                        <input type="text" value={getDataNow()} />
-                        <label>Status</label>
-                        <select id="selecao" value={statusOs} onChange={(e) => setStatusOs(e.target.value)}>
+                        <label htmlFor="">Data entrada: </label>
+                        <p> {getDataNow()}</p>
+                    </div>
+
+                    <div>
+                        <label>Status: </label>
+                        <select id="selecao" value={statusOs} onChange={(e) => setStatusOs(e.target.value)} className="input bg-gray-200">
                             <option value="ORÇAMENTO">ORÇAMENTO</option>
                             <option value="APROVADO">APROVADO</option>
                             <option value="CANCELADO">CANCELADO</option>
@@ -345,13 +354,34 @@ function RenderizarChamados() {
                             <option value="CONCLUÍDO">CONCLUÍDO</option>
                         </select>
                     </div>
-                    <div className="flex *:border">
-                        <label htmlFor="">Obs</label>
-                        <input type="text" onChange={(e) => setObs(e.target.value)} />
+
+                    <div className="flex">
+                        <label htmlFor="">Obs: </label>
+                        <input type="text" className="input w-full bg-gray-200" onChange={(e) => setObs(e.target.value)} />
                     </div>
 
-                    <label htmlFor="">Defeito</label>
-                    <input type="text" className="border" onChange={(e) => setDiagnostico(e.target.value)} />
+                    <div>
+                        <label htmlFor="">Defeito</label>
+                        <textarea rows={3} className="border bg-gray-50 w-full rounded-lg border-slate-300 px-3 py-2 text-sm break-words wrap-break-word focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" placeholder="Digite aqui..." onChange={(e) => setDiagnostico(e.target.value)} />
+                    </div>
+
+                    <hr class="border-t border-gray-400" />
+
+                    <table class="table-auto">
+                        <thead>
+                            <tr>
+                                <th>DESCRIÇÃO</th>
+                                <th>VALOR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="text" /></td>
+                                <td><input type="number" value={} placeholder="R$ 0,00"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
                     <button type="submit">Enviar</button>
                 </form>
             ) : (

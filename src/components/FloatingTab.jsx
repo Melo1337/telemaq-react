@@ -11,16 +11,12 @@ function FloatTab({ list, onSelect, client}) {
     const filterEquip = (search == '') ? (list.filter(equip => equip.descricao?.toLowerCase().includes(client && client.nome.toLowerCase()))) : (list.filter(cliente => cliente.descricao?.toLowerCase().includes(termo)))
 
     if (pageStatus === false) {
-        return <button onClick={() => setPageStatus(true)}>BUSCAR</button>
+        return <button onClick={() => setPageStatus(true)} className="text-sm p-1 bg-gray-100 border border-gray-400 rounded-">BUSCAR</button>
     }
 
     if (Object.keys(list).length > 1000) {
-        return <div onClick={() => setPageStatus(false)}
-            className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
-            <div
-                onClick={(e) => e.stopPropagation()}
-                className="bg-white rounded-lg shadow-xl w-full max-w-xl p-6 relative"
-            >
+        return <div onClick={() => setPageStatus(false)}className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+            <div onClick={(e) => e.stopPropagation()} className="bg-white rounded-lg shadow-xl w-full max-w-xl p-6 relative">
                 <h2 className="text-xl font-bold text-gray-800 mb-2">Buscar cliente</h2>
 
                 <input type="text" placeholder="Buscar cliente por nome ou numero" onChange={(e) => setSearch(e.target.value)} />
