@@ -6,6 +6,9 @@ import FloatTab from '../components/FloatingTab'
 import criarOrdemServicoModel from '../models/serviceOrders'
 
 const Chamado = ({ chamado, repositoryCliente, setRepositoryChamados }) => {
+
+    const [valueService, setValueService] = useState('0,00')
+    
     const contentRef = useRef(null);
 
     const reactToPrintFn = useReactToPrint({
@@ -181,15 +184,32 @@ const Chamado = ({ chamado, repositoryCliente, setRepositoryChamados }) => {
                             COMUNICADO CONSERTO, PARA COBRIR DESPESAS
                         </p>
 
-                        <div className="flex justify-between mt-2 mb-20 *:underline *:font-bold xl:">
-                            <p>________________________PRODUTOS / SERVIÇOS________________________</p>
-
-                            <p>QUANTIDADE</p>
-
-                            <p>VALOR</p>
+                        <div className="mt-2 mb-20 *:font-bold xl:">
+                            <table className="table-auto w-full">
+                                <thead>
+                                    <tr className="flex justify-evenly *:border-b-2 *:border-black *:m-2">
+                                        <th className="w-3/5">Produto/Serviço</th>
+                                        <th className="w-1/5">Quantidade</th>
+                                        <th className="w-1/5">Valor</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr className="flex [&_*]:placeholder:text-lg">
+                                        <td className="w-3/5">
+                                            <input className="w-full text-center" type="text" placeholder="Serviço" />
+                                        </td>
+                                        <td className="w-1/5">
+                                            <input className="w-full text-center" type="number" inputMode="numeric" placeholder="1" />
+                                        </td>
+                                        <td className="w-1/5">
+                                            <input className="w-full text-center" type="text" inputMode="numeric" placeholder="R$ 0,00" onChange={(e) => setValueService(e.target.value)}/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
 
-                        <p className="font-bold float-end">TOTAL:________________________</p>
+                        <p className="font-bold float-end underline text-lg">{`TOTAL: R$ ${valueService}`}</p>
                     </div>
 
                 </div>
@@ -213,7 +233,7 @@ function RenderizarChamados() {
     const [repositoryCliente, setRepositoryClientes] = useState([]);
     const [repositoryEquipamentos, setRepositoryEquipamentos] = useState([]);
     const [statusAtual, setStatusAtual] = useState('ORÇAMENTO');
-    const [search, setSearch] = useState('');
+    const [setSearch] = useState('');
     const [cliente, setCliente] = useState(null);
     const [equip, setEquip] = useState(null);
 
@@ -314,13 +334,13 @@ function RenderizarChamados() {
                     )
                 )
             ) : statusAtual && statusAtual === 'NOVO' ? (
-                <form onSubmit={openOS} className="*:mb-2 w-full flex flex-col bg-gray-200 p-2 rounded-md shadow-xl">
+                <form onSubmit={openOS} className="*:mb-2 w-full md:w-1/2 flex flex-col bg-gray-200 p-2 rounded-md shadow-xl mb-10">
                     <p className="w-full text-center font-bold">O.S Interna n° {numberNewOS}</p>
 
                     <div className="*:mr-2">
                         <label htmlFor="">Cliente</label>
                         <div className="flex w-full">
-                            <input className="input w-14 bg-gray-100" type="number" placeholder="000000" onChange={(e) => setSearch(e.target.value)} defaultValue={cliente && cliente.codigo} />
+                            <input className="input w-14 bg-gray-100 mr-2" type="number" placeholder="000000" onChange={(e) => setSearch(e.target.value)} defaultValue={cliente && cliente.codigo} />
                             <input className="input w-full bg-gray-100" type="text" value={cliente && cliente.nome} />
                             <FloatTab list={repositoryCliente} onSelect={setCliente} />
                         </div>
@@ -328,7 +348,7 @@ function RenderizarChamados() {
                     <div className="*:border">
                         <label htmlFor="">Equipamento</label>
                         <div className="flex w-full">
-                            <input className="input w-14 bg-gray-100" type="number" placeholder="000000" value={equip && equip.codigo} />
+                            <input className="input w-14 bg-gray-100 mr-2" type="number" placeholder="000000" value={equip && equip.codigo} />
                             <input className="input w-full bg-gray-100" type="text" value={equip && `${equip.marca} ${equip.modelo}`} />
                             <FloatTab list={repositoryEquipamentos} onSelect={setEquip} client={cliente} />
                         </div>
@@ -364,23 +384,6 @@ function RenderizarChamados() {
                         <label htmlFor="">Defeito</label>
                         <textarea rows={3} className="border bg-gray-50 w-full rounded-lg border-slate-300 px-3 py-2 text-sm break-words wrap-break-word focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" placeholder="Digite aqui..." onChange={(e) => setDiagnostico(e.target.value)} />
                     </div>
-
-                    <hr class="border-t border-gray-400" />
-
-                    <table class="table-auto">
-                        <thead>
-                            <tr>
-                                <th>DESCRIÇÃO</th>
-                                <th>VALOR</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><input type="text" /></td>
-                                <td><input type="number" value={} placeholder="R$ 0,00"/></td>
-                            </tr>
-                        </tbody>
-                    </table>
 
                     <button type="submit">Enviar</button>
                 </form>
