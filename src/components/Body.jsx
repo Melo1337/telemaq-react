@@ -116,13 +116,21 @@ function Body() {
                 <i className="fa-solid fa-cart-shopping"></i>
             </button>
 
-            <div className='fixed bottom-5 right-5 z-40 flex items-center justify-center p-2 bg-white'>
+            <div className='fixed bottom-5 right-5 z-40 flex flex-col items-center justify-center bg-white rounded-md'>
                 <div className='flex'>
-                    <p className=''>Seu Carrinho</p>
+                    <p className='bg-blue-900 text-white font-bold'>Seu Carrinho</p>
                     <button className='bg-red-800 text-white p-1 rounded-full'>
                         <i className='fas fa-times'></i>
                     </button>
                 </div>
+
+                {/* listaMarket.map */}
+
+                <a href={`https://wa.me/5532984195001?text=`}>
+                    <div className={`flex items-center justify-center bg-[var(--complementary)] text-[var(--white)] px-5 rounded-[5px] transition-all duration-300 ease-in-out border-0 cursor-pointer font-semibold hover:bg-[#9b5e09] hover:-translate-y-0.5`}>
+                        <h4 className="font-bold">Finalizar pedido</h4>
+                    </div>
+                </a>
             </div>
         </div>
     );
