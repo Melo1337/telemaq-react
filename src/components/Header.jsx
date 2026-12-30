@@ -12,7 +12,7 @@ function Header() {
   const [busca, setBusca] = useState('')
 
   return (
-    <header className="flex sticky top-0 bg-white shadow-md w-full h-16">
+    <header className="flex sticky top-0 bg-white shadow-md w-full h-16 z-50">
       <div className="container mx-auto flex justify-between items-center py-[15px]">
         <Link to="/" onClick={closeMenu}>
           <div className="flex items-center">
@@ -35,7 +35,7 @@ function Header() {
         </form>
 
         <nav className="h-full flex items-center">
-          <ul className={`flex list-none mt-[-16px] ${isOpen ? 'flex flex-col absolute top-full left-0 w-full bg-[var(--white)] p-5 shadow-lg gap-4' : 'hidden md:flex'}`}>
+          <ul className={`flex list-none mt-[-16px] ${isOpen ? 'flex flex-col items-center absolute top-full left-0 w-full bg-[var(--white)] p-5 shadow-lg gap-4' : 'hidden md:flex'}`}>
             {location.pathname === '/' ? (
               <>
                 <form className="flex-row md:hidden">
@@ -51,24 +51,26 @@ function Header() {
                     </button>
                   </Link>
                 </form>
-                <li className="ml-[30px]"><a className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" href="#home" onClick={closeMenu}>Início</a></li>
-                <li className="ml-[30px]"><a className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" href="/Tutoriais" onClick={closeMenu}>Tutoriais</a></li>
-                <li className="ml-[30px]"><a className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" href="#sobre" onClick={closeMenu}>Sobre</a></li>
-                <li className="ml-[30px]"><a className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" href="#vantagens" onClick={closeMenu}>Vantagens</a></li>
-                <li className="ml-[30px]"><a className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" href="#produtos" onClick={closeMenu}>Produtos</a></li>
+                <div className="flex ">
+                  <li><a className="text-gray-700 mx-2 font-semibold" href="#home" onClick={closeMenu}>Início</a></li>
+                  <li><a className="text-gray-700 mx-2 font-semibold" href="/Tutoriais" onClick={closeMenu}>Tutoriais</a></li>
+                  <li><a className="text-gray-700 mx-2 font-semibold" href="#sobre" onClick={closeMenu}>Sobre</a></li>
+                  <li><a className="text-gray-700 mx-2 font-semibold" href="#vantagens" onClick={closeMenu}>Vantagens</a></li>
+                  <li><a className="text-gray-700 mx-2 font-semibold" href="#produtos" onClick={closeMenu}>Produtos</a></li>
+                </div>
               </>
             ) : (
               <>
-                <li className="ml-[30px]"><Link className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" to="/" onClick={closeMenu}>Início</Link></li>
-                <li className="ml-[30px]"><Link className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" to="/Tutoriais" onClick={closeMenu}>Tutoriais</Link></li>
-                <li className="ml-[30px]"><Link className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" to="/" onClick={closeMenu}>Sobre</Link></li>
-                <li className="ml-[30px]"><Link className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" to="/" onClick={closeMenu}>Vantagens</Link></li>
-                <li className="ml-[30px]"><Link className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" to="/" onClick={closeMenu}>Produtos</Link></li>
+                <li className="ml-7"><Link className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" to="/" onClick={closeMenu}>Início</Link></li>
+                <li className="ml-7"><Link className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" to="/Tutoriais" onClick={closeMenu}>Tutoriais</Link></li>
+                <li className="ml-7"><Link className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" to="/" onClick={closeMenu}>Sobre</Link></li>
+                <li className="ml-7"><Link className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" to="/" onClick={closeMenu}>Vantagens</Link></li>
+                <li className="ml-7"><Link className="text-[var(--text)] font-semibold transition-colors duration-300 hover:text-[var(--primary)]" to="/" onClick={closeMenu}>Produtos</Link></li>
               </>
             )}
           </ul>
 
-          <div className="hidden md:hidden text-[1.5rem] cursor-pointer text-[var(--primary)]" onClick={toggleMenu}>
+          <div className="md:hidden text-[1.5rem] cursor-pointer" onClick={toggleMenu}>
             <i className={`fas ${isOpen ? 'fa-times' : 'fa-bars'}`}></i>
           </div>
         </nav>

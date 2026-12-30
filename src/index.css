@@ -8,4 +8,9 @@
     .input {
         @apply border-b-2 border-gray-400
     }
+
+    .scrollbar-none {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
 }
