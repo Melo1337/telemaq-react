@@ -1,9 +1,18 @@
 import Market from './Market.jsx'
 import ButtomWhatsapp from './ButtomWhatsapp.jsx'
+import { useState } from 'react'
 
 function Body() {
 
     const sectionTitle = 'text-xl font-bold'
+    const [isOpen, setIsOpen] = useState(false)
+
+    const handleMarket = () => {
+        if (isOpen === true) {
+            setIsOpen(false)
+            alert("isCose")
+        }
+    }
 
     return (
         <div className="w-full">
@@ -15,11 +24,11 @@ function Body() {
                     <p className="text-base sm:text-[1.2rem] max-w-[700px] mx-auto mb-[30px]">
                         Oferecemos as melhores soluções em equipamentos de impressão para sua empresa com planos flexíveis e suporte especializado.
                     </p>
-                    <ButtomWhatsapp texto="Solicitar Orçamento" link="Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20de%20loca%C3%A7%C3%A3o!" styleAdd="p-3"/>
+                    <ButtomWhatsapp texto="Solicitar Orçamento" link="Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20de%20loca%C3%A7%C3%A3o!" styleAdd="p-3" />
                 </div>
             </section>
 
-            <Market/>
+            <Market />
 
             <section id="servicos" className="py-8 bg-[var(--light)]">
                 <div className="container mx-auto px-4">
@@ -102,6 +111,19 @@ function Body() {
                     </div>
                 </div>
             </section>
+
+            <button className="fixed bottom-5 right-5 z-40 flex items-center justify-center p-4 bg-blue-600 text-white text-xl rounded-full cursor-pointer" onClick={() => handleMarket(true)}>
+                <i className="fa-solid fa-cart-shopping"></i>
+            </button>
+
+            <div className='fixed bottom-5 right-5 z-40 flex items-center justify-center p-2 bg-white'>
+                <div className='flex'>
+                    <p className=''>Seu Carrinho</p>
+                    <button className='bg-red-800 text-white p-1 rounded-full'>
+                        <i className='fas fa-times'></i>
+                    </button>
+                </div>
+            </div>
         </div>
     );
 }
