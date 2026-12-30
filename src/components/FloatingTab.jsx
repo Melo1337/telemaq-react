@@ -8,7 +8,7 @@ function FloatTab({ list, onSelect, client}) {
     const termo = search.toLowerCase()
     const filterClient = (search !== '') ? (list.filter(cliente => cliente.nome?.toLowerCase().includes(termo) || cliente.nome_fantasia?.toLowerCase().includes(termo))) : list
     
-    const filterEquip = (search == '') ? (list.filter(equip => equip.descricao?.toLowerCase().includes(client && client.nome.toLowerCase()))) : (list.filter(cliente => cliente.descricao?.toLowerCase().includes(termo)))
+    const filterEquip = (search === '') ? (list.filter(equip => equip.descricao?.toLowerCase().includes(client && client.nome.toLowerCase()))) : (list.filter(cliente => cliente.descricao?.toLowerCase().includes(termo)))
 
     if (pageStatus === false) {
         return <button onClick={() => setPageStatus(true)} className="text-sm p-1 bg-gray-100 border border-gray-400 rounded-">BUSCAR</button>

@@ -6,7 +6,7 @@ function getDataNow(value) {
         return ano
     }
 
-    if (value == 'mes') {
+    if (value === 'mes') {
         const mes = dataAtual.getMonth();
         return mes
     }
