@@ -48,7 +48,7 @@ function Market() {
                             <button
                                 onClick={() => rolar(nomeDaCategoria, 'esquerda')}
                                 aria-label="Item anterior"
-                                className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-md transition -ml-6"
+                                className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-md transition -ml-6 text-2xl"
                             ><i class="fa-solid fa-caret-left"></i></button>
                             
                             <div ref={(el) => (carrosseisRef.current[nomeDaCategoria] = el)} className='flex overflow-x-auto gap-3 mt-3 scrollbar-none'>
@@ -85,7 +85,7 @@ function Market() {
                             <button
                                     onClick={() => rolar(nomeDaCategoria, 'direita')}
                                     aria-label="Próximo item"
-                                    className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-md transition -mr-6"
+                                    className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-md transition -mr-6 text-2xl"
                             ><i class="fa-solid fa-caret-right"></i></button>
                         </div>
                     ))}

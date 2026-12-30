@@ -51,7 +51,7 @@ function Header() {
                     </button>
                   </Link>
                 </form>
-                <div className="flex ">
+                <div className="flex flex-col items-center md:flex md:flex-row md:items-center">
                   <li><a className="text-gray-700 mx-2 font-semibold" href="#home" onClick={closeMenu}>Início</a></li>
                   <li><a className="text-gray-700 mx-2 font-semibold" href="/Tutoriais" onClick={closeMenu}>Tutoriais</a></li>
                   <li><a className="text-gray-700 mx-2 font-semibold" href="#sobre" onClick={closeMenu}>Sobre</a></li>
